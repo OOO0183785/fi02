@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>그림 스타일 퀴즈</title>
+<style>
+body { font-family: Arial; background:#f5f5f5; text-align:center; padding:20px; }
+.container { background:white; padding:20px; border-radius:10px; max-width:600px; margin:auto; box-shadow:0 4px 10px rgba(0,0,0,0.1);} 
+button { display:block; width:100%; margin:8px 0; padding:10px; border:none; border-radius:6px; background:#4CAF50; color:white; cursor:pointer; }
+button:hover { background:#45a049; }
+.hidden { display:none; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎨 그림 스타일 테스트</h1>
+<div id="quiz"></div>
+<div id="result" class="hidden"></div>
+</div>
+
+<script>
+const questions = [
+{
+q: "어떤 색감을 선호하나요?",
+a: ["강렬한 원색","부드러운 파스텔","흑백","어두운 색","다채로운 색"]
+},
+{
+q: "그림을 그릴 때 중요한 요소는?",
+a: ["감정 표현","디테일","분위기","구성","개성"]
+},
+{
+q: "어떤 그림을 더 좋아하나요?",
+a: ["만화 스타일","풍경화","추상화","캐릭터 중심","사실적인 그림"]
+},
+{
+q: "선 사용 스타일은?",
+a: ["굵고 단순","얇고 정교","거칠고 자유로운","거의 없음","다양하게 혼합"]
+},
+{
+q: "그림에서 가장 중요하다고 생각하는 것은?",
+a: ["스토리","기술","감성","창의성","완성도"]
+}
+];
+
+let current = 0;
+let scores = [0,0,0,0,0];
+
+function showQuestion() {
+const quiz = document.getElementById('quiz');
+quiz.innerHTML = "";
+
+if(current >= questions.length) {
+showResult();
+return;
+}
+
+const q = questions[current];
+const title = document.createElement('h2');
+title.textContent = q.q;
+quiz.appendChild(title);
+
+q.a.forEach((choice, index) => {
+const btn = document.createElement('button');
+btn.textContent = choice;
+btn.onclick = () => {
+scores[index]++;
+current++;
+showQuestion();
+};
+quiz.appendChild(btn);
+});
+}
+
+function showResult() {
+const resultDiv = document.getElementById('result');
+const quizDiv = document.getElementById('quiz');
+quizDiv.classList.add('hidden');
+resultDiv.classList.remove('hidden');
+
+const maxIndex = scores.indexOf(Math.max(...scores));
+
+const styles = [
+"웹툰 스타일",
+"감성 일러스트 스타일",
+"추상 예술 스타일",
+"다크 컨셉 스타일",
+"올라운드 아티스트 스타일"
+];
+
+const recommendations = [
+"선명한 라인과 스토리 중심 작업 추천",
+"부드러운 색감과 감정 표현 강화 추천",
+"자유로운 형태와 색 실험 추천",
+"강한 대비와 분위기 중심 작업 추천",
+"다양한 스타일을 계속 시도 추천"
+];
+
+resultDiv.innerHTML = `
+<h2>당신의 그림 스타일은?</h2>
+<p><b>${styles[maxIndex]}</b></p>
+<h3>추천 방향</h3>
+<p>${recommendations[maxIndex]}</p>
+<button onclick="location.reload()">다시하기</button>
+`;
+}
+
+showQuestion();
+</script>
+</body>
+</html>
